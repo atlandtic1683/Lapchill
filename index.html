@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-theme-pref="system">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lapchill | Open-Source Wood Laptop Cooling Stand</title>
+  <meta name="description" content="An open source and easy to build laptop cooling pad, made for the GA403U laptop family and onward. 3D printable design, simple to assemble yet effective in performance.">
+  <meta property="og:title" content="lapchill | Open-Source Wood Laptop Cooling Stand">
+  <meta property="og:description" content="An open source and easy to build laptop cooling pad, made for the GA403U laptop family and onward. 3D printable design, simple to assemble yet effective in performance.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://lapchill.online/">
+  <meta property="og:image" content="https://lapchill.online/assets/img/06-laptop-fit-hero.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="lapchill | Open-Source Wood Laptop Cooling Stand">
+  <meta name="twitter:description" content="An open source and easy to build laptop cooling pad, made for the GA403U laptop family and onward. 3D printable design, simple to assemble yet effective in performance.">
+  <meta name="twitter:image" content="https://lapchill.online/assets/img/06-laptop-fit-hero.jpg">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <script>
+    (function () {
+      var pref = "system";
+      try {
+        var saved = window.localStorage.getItem("lapchill-theme");
+        if (saved === "light" || saved === "dark" || saved === "system") {
+          pref = saved;
+        }
+      } catch (e) {}
+      var isDark = false;
+      try {
+        isDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+      } catch (e) {}
+      var resolved = pref === "system" ? (isDark ? "dark" : "light") : pref;
+      var root = document.documentElement;
+      root.setAttribute("data-theme", resolved);
+      root.setAttribute("data-theme-pref", pref);
+    })();
+  </script>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body id="top">
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="lapchill home">
+        <svg class="brand-mark" viewBox="0 0 28 28" width="24" height="24" aria-hidden="true">
+          <rect x="1" y="1" width="26" height="26" rx="6" fill="none" stroke="currentColor" stroke-width="1.75"/>
+          <path d="M6 19h16" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          <path d="M10.5 15V8.5m0 0L8 11m2.5-2.5L13 11" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M17.5 15V8.5m0 0L15 11m2.5-2.5L20 11" fill="none" stroke="var(--accent)" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="brand-word"><span class="brand-lap">lap</span><span class="brand-chill">chill</span></span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#build">Build Journey</a>
+        <a href="#testing">Test Data</a>
+        <a href="#downloads">Downloads</a>
+        <a href="https://github.com/atlandtic1683/Lapchill" target="_blank" rel="noopener noreferrer" class="nav-ext">
+          <span>GitHub</span>
+          <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+            <path d="M6 3.5h6.5V10M12.5 3.5L5.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+
+      <div class="nav-actions">
+        <div class="theme-segmented" role="group" aria-label="Color theme">
+          <button type="button" class="theme-btn" data-theme-btn="system" aria-label="Use system theme" aria-pressed="true" title="System theme">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <rect x="2.5" y="3.5" width="15" height="10.5" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M7 17h6M10 14v3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-btn-label">Auto</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-btn="light" aria-label="Use light theme" aria-pressed="false" title="Light theme">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <circle cx="10" cy="10" r="3.5" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            </svg>
+            <span class="theme-btn-label">Light</span>
+          </button>
+          <button type="button" class="theme-btn" data-theme-btn="dark" aria-label="Use dark theme" aria-pressed="false" title="Dark theme">
+            <svg viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+              <path d="M15.8 12.6A6.5 6.5 0 0 1 7.4 4.2a6.5 6.5 0 1 0 8.4 8.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            </svg>
+            <span class="theme-btn-label">Dark</span>
+          </button>
+        </div>
+
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-drawer">
+          <svg class="icon-menu" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobile-drawer" class="mobile-drawer" hidden>
+      <nav class="container mobile-nav-list" aria-label="Mobile navigation">
+        <a href="#build">Build Journey</a>
+        <a href="#testing">Test Data</a>
+        <a href="#downloads">Downloads</a>
+        <a href="https://github.com/atlandtic1683/Lapchill" target="_blank" rel="noopener noreferrer" class="nav-ext">
+          <span>GitHub Repository</span>
+          <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+            <path d="M6 3.5h6.5V10M12.5 3.5L5.5 10.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow-badge">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Open-Source Thermal Hardware</span>
+          </div>
+          <h1 id="hero-heading" class="hero-title">Dedicated thermal solution. Simple yet effective.</h1>
+          <p class="hero-subtitle">
+            Cooling pads for gaming laptops are loud and expensive, but they don’t need to stay that way. Engineered for the G14 2024+ family of gaming laptops, this open-source design is cheap and simple to build, yet reduces temps and noise during gaming.
+          </p>
+
+          <div class="hero-metrics" aria-label="Key benchmark improvements">
+            <div class="metric-pill">
+              <span class="metric-value mono">+10.43 W</span>
+              <span class="metric-label">Sustained GPU Power</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-value mono">-3.61 °C GPU · -16.07 °C CPU</span>
+              <span class="metric-label">Load Temps</span>
+            </div>
+            <div class="metric-pill">
+              <span class="metric-value mono">+5.67 W Pkg · -3.55 dB</span>
+              <span class="metric-label">48.9 vs 52.45 dB Avg</span>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <a href="#testing" class="btn btn-primary">
+              <span>View Test Data</span>
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                <path d="M3.5 8h9M9 4.5L12.5 8 9 11.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#downloads" class="btn btn-secondary">
+              <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                <path d="M8 2.5v7.5m0 0L5.2 7.2M8 10l2.8-2.8M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Download CAD &amp; CSVs</span>
+            </a>
+          </div>
+
+          <div class="spec-strip mono" aria-label="Hardware specifications">
+            <span>31.5 × 27.5 × 9 cm</span>
+            <span class="spec-sep" aria-hidden="true">·</span>
+            <span>2× 80mm 12V Fans (0–12V Adjustable)</span>
+            <span class="spec-sep" aria-hidden="true">·</span>
+            <span>~$30–40 CAD Electronics</span>
+            <span class="spec-sep" aria-hidden="true">·</span>
+            <span>CERN-OHL-P v2</span>
+          </div>
+        </div>
+
+        <div class="hero-media">
+          <div class="hero-stage">
+            <button type="button" id="hero-preview-trigger" class="hero-preview-btn" data-lightbox-index="5" aria-label="Open full-resolution photo: Putting the laptop on the stand">
+              <picture>
+                <source id="hero-main-source" srcset="./assets/img/06-laptop-fit-hero.webp" type="image/webp">
+                <img id="hero-main-img" src="./assets/img/06-laptop-fit-hero.jpg" alt="2024 ASUS ROG Zephyrus G14 seated on the finished open-source wooden cooling stand" width="1050" height="1400" decoding="async" fetchpriority="high">
+              </picture>
+              <span class="zoom-chip" aria-hidden="true">
+                <svg viewBox="0 0 16 16" width="13" height="13">
+                  <circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+                  <path d="M10.5 10.5L14 14M7 5v4M5 7h4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+                </svg>
+                <span>Inspect</span>
+              </span>
+            </button>
+            <div class="hero-stage-bar">
+              <span id="hero-main-step" class="mono step-chip">FIG 06</span>
+              <span id="hero-main-caption" class="hero-stage-caption">Finished Rig: The laptop fit. This is the testing apparatus.</span>
+            </div>
+          </div>
+
+          <div class="hero-thumbs" role="group" aria-label="Switch hero preview photo">
+            <button type="button" class="hero-thumb is-active" data-hero-thumb="0" aria-pressed="true">
+              <span class="hero-thumb-frame">
+                <picture>
+                  <source srcset="./assets/img/06-laptop-fit-hero.webp" type="image/webp">
+                  <img src="./assets/img/06-laptop-fit-hero.jpg" alt="Finished cooling rig with G14 laptop" width="1050" height="1400" loading="eager">
+                </picture>
+              </span>
+              <span class="hero-thumb-label">Finished Rig</span>
+            </button>
+
+            <button type="button" class="hero-thumb" data-hero-thumb="1" aria-pressed="false">
+              <span class="hero-thumb-frame">
+                <picture>
+                  <source srcset="./assets/img/01-cutting-beams.webp" type="image/webp">
+                  <img src="./assets/img/01-cutting-beams.jpg" alt="Cutting recycled table leg beams to size" width="1050" height="1400" loading="lazy">
+                </picture>
+              </span>
+              <span class="hero-thumb-label">Cutting Beams</span>
+            </button>
+
+            <button type="button" class="hero-thumb" data-hero-thumb="2" aria-pressed="false">
+              <span class="hero-thumb-frame">
+                <picture>
+                  <source srcset="./assets/img/02-frame-layout.webp" type="image/webp">
+                  <img src="./assets/img/02-frame-layout.jpg" alt="Dry-fit layout of the four wooden frame beams" width="1050" height="1400" loading="lazy">
+                </picture>
+              </span>
+              <span class="hero-thumb-label">Frame Layout</span>
+            </button>
+
+            <button type="button" class="hero-thumb" data-hero-thumb="3" aria-pressed="false">
+              <span class="hero-thumb-frame">
+                <picture>
+                  <source srcset="./assets/img/03-corner-assembly.webp" type="image/webp">
+                  <img src="./assets/img/03-corner-assembly.jpg" alt="Corner L-bracket assembly of the wooden stand" width="1050" height="1400" loading="lazy">
+                </picture>
+              </span>
+              <span class="hero-thumb-label">Corner Assembly</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="build" class="section section-bordered" aria-labelledby="build-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow mono">STAGE 01</p>
+          <h2 id="build-heading" class="section-title">The Build Journey</h2>
+        </div>
+
+        <article class="narrative-card reveal" aria-labelledby="why-built-heading">
+          <div class="narrative-meta mono">DESIGN MOTIVATION</div>
+          <h3 id="why-built-heading" class="card-heading">Why I Built This</h3>
+          <p class="narrative-copy">
+            When my G14’s screen first broke, I found some serious motherboard electrical issues, ones that aren't a simple fix. Thermal stress would only exacerbate the problem, but my eyes bled after seeing the prices of the good cooling pads. I realized then that I could fix the problem myself after identifying 2 fatal flaws. On a desk surface, the bottom intake is significantly blocked, starving the internals of fresh air. On a regular stand, nothing is stopping the re-intake of hot air exhaust.
+          </p>
+        </article>
+
+        <div class="timeline-header reveal">
+          <h3 class="subsection-title">Fabrication &amp; Assembly Log</h3>
+          <p class="subsection-hint">Select any photo to inspect full resolution.</p>
+        </div>
+
+        <ol class="timeline-grid">
+          <li class="step-card reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="0" aria-label="Inspect step 01: Cut the wood into the 4 support beams">
+              <span class="step-badge mono">01</span>
+              <picture>
+                <source srcset="./assets/img/01-cutting-beams.webp" type="image/webp">
+                <img src="./assets/img/01-cutting-beams.jpg" alt="Cutting recycled wooden table legs into four support beams" width="1050" height="1400" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Cut the wood into the 4 support beams</h4>
+              <p class="step-desc">Cutting the recycled table legs to size.</p>
+            </div>
+          </li>
+
+          <li class="step-card reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="1" aria-label="Inspect step 02: Laying out the frame">
+              <span class="step-badge mono">02</span>
+              <picture>
+                <source srcset="./assets/img/02-frame-layout.webp" type="image/webp">
+                <img src="./assets/img/02-frame-layout.jpg" alt="Dry-fit layout of the rectangular wooden cooling stand frame" width="1050" height="1400" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Laying out the frame</h4>
+              <p class="step-desc">The layout of the wooden frame.</p>
+            </div>
+          </li>
+
+          <li class="step-card reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="2" aria-label="Inspect step 03: Assembly of the frame">
+              <span class="step-badge mono">03</span>
+              <picture>
+                <source srcset="./assets/img/03-corner-assembly.webp" type="image/webp">
+                <img src="./assets/img/03-corner-assembly.jpg" alt="L-brackets and wood screws fastening the frame corners" width="1050" height="1400" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Assembly of the frame</h4>
+              <p class="step-desc">L-brackets and screws were used to hold the frame together.</p>
+            </div>
+          </li>
+
+          <li class="step-card reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="3" aria-label="Inspect step 04: Screw on plates for mounting and air separation">
+              <span class="step-badge mono">04</span>
+              <picture>
+                <source srcset="./assets/img/04-air-separation-plate.webp" type="image/webp">
+                <img src="./assets/img/04-air-separation-plate.jpg" alt="Recycled floorboard plate mounted to separate cool intake air from hot exhaust" width="1400" height="1157" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Screw on plates for mounting and air separation</h4>
+              <p class="step-desc">Installing a recycled floorboard piece to separate intake and exhaust air.</p>
+            </div>
+          </li>
+
+          <li class="step-card reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="4" aria-label="Inspect step 05: Mounting the fans on the plate">
+              <span class="step-badge mono">05</span>
+              <picture>
+                <source srcset="./assets/img/05-fan-mounting.webp" type="image/webp">
+                <img src="./assets/img/05-fan-mounting.jpg" alt="Dual 80mm fans mounted on the plate oriented to push cool air upward" width="1050" height="1400" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Mounting the fans on the plate</h4>
+              <p class="step-desc">Fan alignment (air is pushing up).</p>
+            </div>
+          </li>
+
+          <li class="step-card reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="5" aria-label="Inspect step 06: Putting the laptop on the stand">
+              <span class="step-badge mono">06</span>
+              <picture>
+                <source srcset="./assets/img/06-laptop-fit-hero.webp" type="image/webp">
+                <img src="./assets/img/06-laptop-fit-hero.jpg" alt="ASUS ROG Zephyrus G14 seated on the cooling stand testing apparatus" width="1050" height="1400" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Putting the laptop on the stand</h4>
+              <p class="step-desc">The laptop fit. This is the testing apparatus.</p>
+            </div>
+          </li>
+
+          <li class="step-card step-card-wide reveal">
+            <button type="button" class="step-photo-btn" data-lightbox-index="6" aria-label="Inspect step 07: Final measured dimensions">
+              <span class="step-badge mono">07</span>
+              <picture>
+                <source srcset="./assets/img/07-final-dimensions.webp" type="image/webp">
+                <img src="./assets/img/07-final-dimensions.jpg" alt="Final measured external dimensions of the completed wooden frame" width="1050" height="1400" loading="lazy" decoding="async">
+              </picture>
+            </button>
+            <div class="step-body">
+              <h4 class="step-title">Final measured dimensions</h4>
+              <p class="step-desc">Final measured dimensions of the finished frame (31.5 × 27.5 × 9 cm).</p>
+              <dl class="dim-specs mono">
+                <div>
+                  <dt>Width</dt>
+                  <dd>31.5 cm</dd>
+                </div>
+                <div>
+                  <dt>Depth</dt>
+                  <dd>27.5 cm</dd>
+                </div>
+                <div>
+                  <dt>Height</dt>
+                  <dd>9 cm</dd>
+                </div>
+              </dl>
+            </div>
+          </li>
+        </ol>
+
+        <aside class="tradeoff-card reveal" aria-labelledby="dual-fan-heading">
+          <div class="tradeoff-copy">
+            <div class="narrative-meta mono">KEY DESIGN TRADEOFF</div>
+            <h3 id="dual-fan-heading" class="card-heading">Why Dual 80mm Fans?</h3>
+            <p>
+              Two 80mm fans were chosen over a single larger fan because they align directly with the G14's two internal blower intakes, pushing fresh air straight into the internal laptop intakes while the air-separation plate blocks hot exhaust recirculation.
+            </p>
+          </div>
+          <div class="tradeoff-diagram" aria-hidden="true">
+            <svg viewBox="0 0 320 156" width="320" height="156">
+              <rect x="10" y="10" width="300" height="136" rx="8" fill="var(--surface-alt)" stroke="var(--border)" stroke-width="1.25"/>
+              <rect x="26" y="24" width="268" height="24" rx="4" fill="none" stroke="var(--c-control)" stroke-width="1.25" stroke-dasharray="4 3"/>
+              <text x="160" y="40" text-anchor="middle" font-size="10" font-family="ui-monospace, monospace" fill="var(--c-control)">HOT REAR EXHAUST ZONE</text>
+              <line x1="22" y1="58" x2="298" y2="58" stroke="var(--accent)" stroke-width="3" stroke-linecap="round"/>
+              <text x="160" y="72" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--accent)">AIR-SEPARATION PLATE</text>
+              <circle cx="96" cy="108" r="24" fill="var(--surface)" stroke="var(--c-fan)" stroke-width="1.75"/>
+              <circle cx="96" cy="108" r="6" fill="var(--c-fan)"/>
+              <path d="M96 88v12M96 116v12M76 108h12M104 108h12" stroke="var(--c-fan)" stroke-width="1.4" stroke-linecap="round"/>
+              <text x="96" y="141" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">80mm INTAKE L</text>
+              <circle cx="224" cy="108" r="24" fill="var(--surface)" stroke="var(--c-fan)" stroke-width="1.75"/>
+              <circle cx="224" cy="108" r="6" fill="var(--c-fan)"/>
+              <path d="M224 88v12M224 116v12M204 108h12M232 108h12" stroke="var(--c-fan)" stroke-width="1.4" stroke-linecap="round"/>
+              <text x="224" y="141" text-anchor="middle" font-size="9.5" font-family="ui-monospace, monospace" fill="var(--muted)">80mm INTAKE R</text>
+            </svg>
+          </div>
+        </aside>
+
+        <div class="bom-block reveal">
+          <div class="bom-header">
+            <div>
+              <p class="narrative-meta mono">SPECIFICATION TABLE</p>
+              <h3 class="subsection-title">Bill of Materials &amp; Cut List</h3>
+            </div>
+            <p class="bom-note">
+              Total electronics run <strong>~$30–40 CAD</strong> using open, generic 12V parts; structural beams and plates use salvaged wood or heat-resistant 3D-printed filament.
+            </p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="spec-table">
+              <thead>
+                <tr>
+                  <th scope="col">Component</th>
+                  <th scope="col">Qty</th>
+                  <th scope="col">Dimensions / Spec</th>
+                  <th scope="col">Material / Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="cell-strong">Longitudinal runners</td>
+                  <td class="mono">2</td>
+                  <td class="mono">45 × 45 × 275 mm</td>
+                  <td>Recycled wood or heat-resistant 3D-printed filament</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Front &amp; rear crossbars</td>
+                  <td class="mono">2</td>
+                  <td class="mono">45 × 45 × 315 mm</td>
+                  <td>Recycled wood or heat-resistant 3D-printed filament</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">80mm 12V fans</td>
+                  <td class="mono">2</td>
+                  <td class="mono">80 × 80 × 25 mm (tested w/ Thermalright TL-B8)</td>
+                  <td>Any compatible 80mm 12V DC / PWM fans work</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Mounting &amp; air-separation plates</td>
+                  <td class="mono">2</td>
+                  <td class="mono">315 × 133 × 7.5 mm (fan mount) &amp; 90 × 225 × 7.5 mm (hot air block)</td>
+                  <td>Recycled floorboard, rigid thermal-resistant sheet, or 3D print</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Aluminum L-channel</td>
+                  <td class="mono">1</td>
+                  <td class="mono">Generic / cut to fit</td>
+                  <td>Generic hardware-store aluminum L-channel</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Corner brackets &amp; screws</td>
+                  <td class="mono">4 brackets + screws</td>
+                  <td class="mono">Generic / any fitting size</td>
+                  <td>Standard corner L-brackets and wood screws</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">Fan power, wiring &amp; foam tape</td>
+                  <td class="mono">Generic kit</td>
+                  <td class="mono">Adjustable 0–12V AC-to-DC adapter + fan wiring/splitter + foam gasket tape</td>
+                  <td>~$30–40 CAD electronics; intentionally open to any compatible 12V hardware</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="testing" class="section section-bordered" aria-labelledby="testing-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow mono">STAGE 02</p>
+          <h2 id="testing-heading" class="section-title">Performance &amp; Acoustic Testing</h2>
+          <p class="section-lead">
+            Passive elevation unlocks +10.28 W of GPU power while dropping CPU temperature by 13.54 °C. Enabling the dual 80mm fans holds the full +10.43 W GPU boost while pulling GPU temperature down an extra 2.17 °C (-3.61 °C total), dropping CPU temperature by 16.07 °C, and cutting load noise by 3.55 dB.
+          </p>
+        </div>
+
+        <div class="chart-panel reveal" aria-labelledby="comparison-charts-heading">
+          <div class="chart-panel-head">
+            <div>
+              <p class="narrative-meta mono">STEADY-STATE TELEMETRY</p>
+              <h3 id="comparison-charts-heading" class="subsection-title">Configuration Comparison</h3>
+            </div>
+            <div class="chart-controls">
+              <div class="segmented-tabs" role="tablist" aria-label="Chart comparison mode">
+                <button type="button" id="tab-mode-all" class="seg-tab is-active" role="tab" aria-selected="true" aria-controls="comparison-charts-body" data-chart-mode="all">All 3 Configs</button>
+                <button type="button" id="tab-mode-delta" class="seg-tab" role="tab" aria-selected="false" aria-controls="comparison-charts-body" data-chart-mode="delta">Delta vs. Control</button>
+              </div>
+              <div class="metric-filter" role="group" aria-label="Filter telemetry metrics">
+                <button type="button" class="filter-chip is-active" data-metric-filter="all" aria-pressed="true">All Metrics</button>
+                <button type="button" class="filter-chip" data-metric-filter="temps" aria-pressed="false">Temperatures</button>
+                <button type="button" class="filter-chip" data-metric-filter="power" aria-pressed="false">Power</button>
+                <button type="button" class="filter-chip" data-metric-filter="acoustics" aria-pressed="false">Acoustics &amp; FPS</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="legend-strip" aria-label="Configuration color key">
+            <span class="legend-item" data-legend-control>
+              <span class="swatch swatch-control" aria-hidden="true"></span>
+              <span>Control (Flat Table)</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-stand" aria-hidden="true"></span>
+              <span>Stand (Passive)</span>
+            </span>
+            <span class="legend-item">
+              <span class="swatch swatch-fan" aria-hidden="true"></span>
+              <span>Fan (Active 2×80mm)</span>
+            </span>
+          </div>
+
+          <div id="comparison-charts-body" class="comparison-charts-body" role="tabpanel" aria-labelledby="tab-mode-all">
+            <noscript>
+              <p class="noscript-note">Enable JavaScript to toggle between All 3 Configs and Delta vs. Control bar charts. Full steady-state metrics are listed in the table below.</p>
+            </noscript>
+          </div>
+        </div>
+
+        <div class="data-table-block reveal">
+          <div class="bom-header">
+            <div>
+              <p class="narrative-meta mono">STEADY-STATE SUMMARY</p>
+              <h3 class="subsection-title">Finalized Presentation Data Table</h3>
+            </div>
+            <p class="bom-note">Mean of final 10 HWiNFO64 readings per trial (2 s interval), averaged per configuration.</p>
+          </div>
+
+          <div class="table-wrap">
+            <table class="spec-table telemetry-table">
+              <thead>
+                <tr>
+                  <th scope="col">Configuration</th>
+                  <th scope="col">Trials</th>
+                  <th scope="col">CPU Power</th>
+                  <th scope="col">CPU Temp</th>
+                  <th scope="col">GPU Power</th>
+                  <th scope="col">GPU Temp</th>
+                  <th scope="col">Combined</th>
+                  <th scope="col">Load Noise</th>
+                  <th scope="col">Avg FPS</th>
+                </tr>
+              </thead>
+              <tbody id="summary-table-body">
+                <tr>
+                  <td class="cell-strong">
+                    <span class="config-cell"><span class="swatch swatch-control" aria-hidden="true"></span>Control (Flat Table)</span>
+                  </td>
+                  <td class="mono">n = 2</td>
+                  <td class="mono">16.23 W</td>
+                  <td class="mono">92.00 °C</td>
+                  <td class="mono">72.86 W</td>
+                  <td class="mono">86.58 °C</td>
+                  <td class="mono">89.09 W</td>
+                  <td class="mono">52.45 dB</td>
+                  <td class="mono">64.0 FPS</td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">
+                    <span class="config-cell"><span class="swatch swatch-stand" aria-hidden="true"></span>Stand (Passive)</span>
+                  </td>
+                  <td class="mono">n = 3</td>
+                  <td class="mono">11.67 W<span class="delta-sub">-4.56 W</span></td>
+                  <td class="mono">78.46 °C<span class="delta-sub delta-good">-13.54 °C</span></td>
+                  <td class="mono">83.14 W<span class="delta-sub delta-good">+10.28 W</span></td>
+                  <td class="mono">85.14 °C<span class="delta-sub delta-good">-1.44 °C</span></td>
+                  <td class="mono">94.81 W<span class="delta-sub delta-good">+5.72 W</span></td>
+                  <td class="mono">50.60 dB<span class="delta-sub delta-good">-1.85 dB</span></td>
+                  <td class="mono">65.3 FPS<span class="delta-sub delta-good">+1.3 FPS</span></td>
+                </tr>
+                <tr>
+                  <td class="cell-strong">
+                    <span class="config-cell"><span class="swatch swatch-fan" aria-hidden="true"></span>Fan (Active 2×80mm)</span>
+                  </td>
+                  <td class="mono">n = 3</td>
+                  <td class="mono">11.47 W<span class="delta-sub">-4.76 W</span></td>
+                  <td class="mono">75.93 °C<span class="delta-sub delta-good">-16.07 °C</span></td>
+                  <td class="mono">83.29 W<span class="delta-sub delta-good">+10.43 W</span></td>
+                  <td class="mono">82.97 °C<span class="delta-sub delta-good">-3.61 °C</span></td>
+                  <td class="mono">94.76 W<span class="delta-sub delta-good">+5.67 W</span></td>
+                  <td class="mono">48.90 dB<span class="delta-sub delta-good">-3.55 dB</span></td>
+                  <td class="mono">66.0 FPS<span class="delta-sub delta-good">+2.0 FPS</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="scatter-panel reveal" aria-labelledby="scatter-heading">
+          <div class="scatter-head">
+            <div>
+              <p class="narrative-meta mono">RAW SENSOR DISTRIBUTION · 70–90 W × 80–90 °C INSET</p>
+              <h3 id="scatter-heading" class="subsection-title">Combined Scatter Plot: GPU Temperature vs. Power</h3>
+            </div>
+            <div class="scatter-controls">
+              <div class="scatter-toggles" role="group" aria-label="Toggle scatter series visibility">
+                <button type="button" class="scatter-toggle is-active" data-series-toggle="control" aria-pressed="true">
+                  <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+                    <rect x="2.5" y="2.5" width="9" height="9" fill="none" stroke="var(--c-control)" stroke-width="2"/>
+                  </svg>
+                  <span>Control</span>
+                </button>
+                <button type="button" class="scatter-toggle is-active" data-series-toggle="stand" aria-pressed="true">
+                  <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+                    <circle cx="7" cy="7" r="4.5" fill="var(--c-stand)"/>
+                  </svg>
+                  <span>Stand</span>
+                </button>
+                <button type="button" class="scatter-toggle is-active" data-series-toggle="fan" aria-pressed="true">
+                  <svg viewBox="0 0 14 14" width="13" height="13" aria-hidden="true">
+                    <polygon points="7,2 12.2,11.5 1.8,11.5" fill="var(--c-fan)"/>
+                  </svg>
+                  <span>Fan</span>
+                </button>
+              </div>
+              <span id="scatter-count" class="scatter-count mono">Loading samples…</span>
+            </div>
+          </div>
+
+          <div id="scatter-canvas-wrap" class="scatter-canvas-wrap">
+            <canvas id="scatter-canvas" role="img" aria-label="Interactive scatter plot of GPU temperature in degrees Celsius versus GPU power in watts across Control, Stand, and Fan trials, including a zoomed inset of 70 to 90 watts and 80 to 90 degrees Celsius"></canvas>
+            <div id="scatter-tooltip" class="scatter-tooltip" role="status" aria-live="polite" hidden></div>
+            <div id="scatter-error" class="scatter-error" hidden></div>
+          </div>
+
+          <p class="scatter-caption">
+            In the control plot, data points scatter horizontally along the ~87 °C ceiling, showing thermal throttling. When active cooling is enabled, points cluster vertically around ~83 W, indicating a systematic wattage limit holding the GPU back rather than temperature.
+          </p>
+        </div>
+
+        <aside class="acoustic-callout reveal" aria-label="Acoustic comparison note">
+          <div class="acoustic-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22">
+              <path d="M4 9.5h4l5-4.5v14l-5-4.5H4z" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M16.5 8.5a5 5 0 0 1 0 7M19.2 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="narrative-meta mono">ACOUSTIC OBSERVATION</div>
+            <p class="acoustic-copy">
+              Despite the external cooling fans adding more noise, there was a net noise reduction (<strong>-3.55 dB under load: 48.9 dB vs. 52.45 dB</strong>) because the additional cooling allowed the laptop's internal fans to spin quieter.
+            </p>
+          </div>
+        </aside>
+
+        <div class="takeaways-grid">
+          <article class="takeaway-card reveal">
+            <div class="takeaway-top">
+              <span class="takeaway-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18">
+                  <path d="M10 3v9.5m0 0a2.75 2.75 0 1 0 0 5.5 2.75 2.75 0 0 0 0-5.5zM8 5h4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+              </span>
+              <span class="takeaway-tag mono">INCREASED</span>
+            </div>
+            <h3 class="takeaway-title">Thermal Headroom: Increased</h3>
+            <p class="takeaway-copy">
+              <strong class="mono">-16.07 °C</strong> steady-state CPU drop and <strong class="mono">-3.61 °C</strong> GPU drop under sustained gaming load.
+            </p>
+          </article>
+
+          <article class="takeaway-card reveal">
+            <div class="takeaway-top">
+              <span class="takeaway-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18">
+                  <path d="M11 2.5L4.5 11h5l-.5 6.5L15.5 9h-5l.5-6.5z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="takeaway-tag mono">INCREASED</span>
+            </div>
+            <h3 class="takeaway-title">Sustained GPU Power Delivery: Increased</h3>
+            <p class="takeaway-copy">
+              <strong class="mono">+10.43 W</strong> more sustained GPU power (<strong class="mono">+5.67 W</strong> combined package power), eliminating thermal throttling.
+            </p>
+          </article>
+
+          <article class="takeaway-card reveal">
+            <div class="takeaway-top">
+              <span class="takeaway-icon" aria-hidden="true">
+                <svg viewBox="0 0 20 20" width="18" height="18">
+                  <path d="M3 10.5l4.2 4.2L17 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="takeaway-tag mono">IMPROVED</span>
+            </div>
+            <h3 class="takeaway-title">Acoustics &amp; Usability: Improved</h3>
+            <p class="takeaway-copy">
+              <strong class="mono">-3.55 dB</strong> quieter under load and <strong class="mono">+2.0 FPS</strong> average gain in <em>Black Myth: Wukong</em>.
+            </p>
+          </article>
+        </div>
+
+        <div class="methodology-block reveal" aria-labelledby="methodology-heading">
+          <div class="bom-header">
+            <div>
+              <p class="narrative-meta mono">TEST PROTOCOL &amp; CONTROLS</p>
+              <h3 id="methodology-heading" class="subsection-title">Testing Methodology</h3>
+            </div>
+          </div>
+
+          <dl class="methodology-grid">
+            <div class="method-item">
+              <dt>Test Hardware</dt>
+              <dd>2024 ASUS ROG Zephyrus G14 (GA403UU): AMD Ryzen 7 8845HS, NVIDIA GeForce RTX 4050 Laptop GPU, 16 GB RAM, running headless.</dd>
+            </div>
+            <div class="method-item">
+              <dt>Software &amp; Power Profile</dt>
+              <dd>G-Helper Balanced profile, no GPU wattage limits, display output via HDMI.</dd>
+            </div>
+            <div class="method-item">
+              <dt>Workload</dt>
+              <dd><em>Black Myth: Wukong</em> benchmark tool (~137 s per trial).</dd>
+            </div>
+            <div class="method-item">
+              <dt>Trial Structure (9 Total Runs)</dt>
+              <dd>2 Control trials (laptop flat on desk), 3 Passive Stand trials (fans off), 3 Active Fan trials (2×80mm fans on), plus 1 initial logging-system smoke test excluded from averages.</dd>
+            </div>
+            <div class="method-item">
+              <dt>Logging &amp; Steady-State</dt>
+              <dd>HWiNFO64 logged at 2-second intervals; steady-state values are the mean of the final 10 sensor readings per trial, averaged across all trials in each configuration.</dd>
+            </div>
+            <div class="method-item">
+              <dt>Acoustics &amp; FPS</dt>
+              <dd>Decibel meter (load average) and built-in <em>Black Myth: Wukong</em> benchmark FPS readout.</dd>
+            </div>
+            <div class="method-item">
+              <dt>Understanding the CPU-to-GPU Wattage Shift</dt>
+              <dd>CPU wattage dropped from <span class="mono">16.23 W</span> (Control) to <span class="mono">~11.5 W</span> (Stand/Fan) while GPU wattage jumped from <span class="mono">72.86 W</span> to <span class="mono">83.29 W</span> (<span class="mono">+5.67 W</span> combined). Dynamic Boost reallocated power as thermal headroom improved. In the control setup, GPU temps hovered at <span class="mono">~87 °C</span> while wattage stayed at <span class="mono">~73 W</span> (thermal throttling), so improved cooling unlocked <span class="mono">+10.43 W</span> for the GPU.</dd>
+            </div>
+            <div class="method-item">
+              <dt>Limitations &amp; Controls</dt>
+              <dd>The reduced CPU power share can be punishing in heavily CPU-bound games.</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="section section-bordered" aria-labelledby="downloads-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="section-eyebrow mono">STAGE 03</p>
+          <h2 id="downloads-heading" class="section-title">Open-Source Files &amp; Repository</h2>
+        </div>
+
+        <div class="resources-grid">
+          <article class="resource-card reveal">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M9 19c-4.5 1.4-4.5-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.6c3.1-.3 6.4-1.5 6.4-7a5.4 5.4 0 0 0-1.5-3.8 5 5 0 0 0-.1-3.7s-1.2-.4-3.9 1.5a13.4 13.4 0 0 0-7 0C5.3 1.6 4.1 2 4.1 2a5 5 0 0 0-.1 3.7 5.4 5.4 0 0 0-1.5 3.8c0 5.4 3.3 6.6 6.4 7a3.4 3.4 0 0 0-.9 2.6V22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="resource-badge mono">CERN-OHL-P v2</span>
+            </div>
+            <h3 class="resource-title">GitHub Repository</h3>
+            <p class="resource-desc">
+              The repository contains all build photos, raw testing data, and open-source design files.
+            </p>
+            <div class="resource-footer">
+              <a href="https://github.com/atlandtic1683/Lapchill" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-full">
+                <span>View on GitHub</span>
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path d="M6 3.5h6.5V10M12.5 3.5L5.5 10.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </div>
+          </article>
+
+          <article class="resource-card reveal">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v13a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 18.5zM4 9.5h16M9.5 4v16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="resource-badge mono">9 CSVs · HWiNFO64</span>
+            </div>
+            <h3 class="resource-title">Raw Telemetry Data <span class="resource-file mono">Google Drive Folder (Raw CSV Data)</span></h3>
+            <p class="resource-desc">
+              Raw HWiNFO64 sensor outputs across all 8 benchmark trials plus the initial logging test run, including GPU hot spot, FPS, and decibel readings.
+            </p>
+            <div class="resource-footer">
+              <a href="https://drive.google.com/drive/folders/1k_oiUY66iREU6DK6ReUEDUDWwPR5uKsh?usp=sharing" class="btn btn-secondary btn-full" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <path d="M8 2.5v7.5m0 0L5.2 7.2M8 10l2.8-2.8M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Download CSV Pack</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="resource-card reveal">
+            <div class="resource-top">
+              <span class="resource-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="22" height="22">
+                  <path d="M12 3l8.5 4.8v8.4L12 21l-8.5-4.8V7.8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                  <path d="M3.5 7.8L12 12.5l8.5-4.7M12 12.5V21" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span class="resource-badge mono">STL · STEP · Cut List</span>
+            </div>
+            <h3 class="resource-title">CAD &amp; Fabrication Pack <span class="resource-file mono">Google Drive Folder (STEP, STL, Guides)</span></h3>
+            <p class="resource-desc">
+              CAD files for building or 3D printing the cooling stand (heat-resistant material recommended). Includes STL/STEP stand models, dimensioned layout, cut-list CSV, and the Zephyrus G14 GA403 reference chassis model for fit checks.
+            </p>
+            <div class="resource-footer">
+              <a href="https://drive.google.com/drive/folders/1Q3zoeRANHyCbQWEvpKJd9nNmhroWrJSu?usp=sharing" class="btn btn-secondary btn-full" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true">
+                  <path d="M8 2.5v7.5m0 0L5.2 7.2M8 10l2.8-2.8M3 12.8h10" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Download CAD Files</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <article class="about-card reveal" aria-labelledby="about-heading">
+          <div class="narrative-meta mono">PROJECT PHILOSOPHY &amp; LICENSING</div>
+          <h3 id="about-heading" class="card-heading">About lapchill</h3>
+          <p class="about-copy">
+            I published the design, steps, and data to encourage more DIY solutions, using creative engineering to fix problems instead of buying a premade solution. I hope the community who finds this can use my original designs, iterate, and improve on it.
+          </p>
+          <p class="license-line">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+              <circle cx="10" cy="10" r="7.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M10 6.5v4.2l2.8 1.6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>All CAD models, build documentation, and raw telemetry datasets are released under the CERN Open Hardware Licence Version 2, Permissive (CERN-OHL-P v2).</span>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">© 2026 lapchill Open-Source Project. Built &amp; tested on a 2024 Zephyrus G14.</p>
+      <a href="#top" class="back-to-top">
+        <span>Back to top</span>
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+          <path d="M8 12.5V3.5m0 0L4.5 7M8 3.5L11.5 7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </footer>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+    <div class="lightbox-backdrop" data-lightbox-close></div>
+    <div class="lightbox-dialog">
+      <div class="lightbox-header">
+        <div class="lightbox-meta">
+          <span id="lightbox-counter" class="mono step-chip">01 / 07</span>
+          <h3 id="lightbox-title" class="lightbox-title">Build step photo</h3>
+        </div>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close photo inspector">
+          <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+        <div class="lightbox-figure">
+          <picture>
+            <source id="lightbox-source" srcset="./assets/img/01-cutting-beams.webp" type="image/webp">
+            <img id="lightbox-img" src="./assets/img/01-cutting-beams.jpg" alt="" decoding="async">
+          </picture>
+        </div>
+        <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+            <path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-footer">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="./js/main.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+CERN Open Hardware Licence Version 2 - Permissive (CERN-OHL-P v2)
+
+Copyright (c) 2026 Lapchill Contributors
+
+This hardware design, including all parametric CAD scripts, STEP models, STL
+meshes, assembly documentation, and preview renders in this package, is
+licensed under the CERN Open Hardware Licence Version 2 - Permissive
+(CERN-OHL-P v2).
+
+You may redistribute and modify this documentation and make products using it
+under the terms of the CERN-OHL-P v2 licence.
+
+This documentation and any products made using it are distributed WITHOUT ANY
+EXPRESS OR IMPLIED WARRANTY, INCLUDING OF MERCHANTABILITY, SATISFACTORY
+QUALITY AND FITNESS FOR A PARTICULAR PURPOSE. Please see the CERN-OHL-P v2
+licence text for full conditions, disclaimers, and attribution requirements.
+
+Official Licence Text and Reference:
+https://cern-ohl.web.cern.ch/
+https://ohwr.org/project/cernohl/wikis/Documents/CERN-OHL-version-2
