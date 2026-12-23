@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>lapchill | Open-Source Laptop Cooling</title>
+    <style>
+        :root {
+            --bg-dark: #0a0b10;
+            --bg-card: #121420;
+            --primary: #00f0ff;
+            --secondary: #bd00ff;
+            --text-main: #e2e8f0;
+            --text-muted: #94a3b8;
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Tech Grid Background Animation */
+        body::before {
+            content: "";
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: -1;
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 11, 16, 0.8);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            z-index: 100;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 5%;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .logo span {
+            color: var(--primary);
+            text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        /* Layout Structure */
+        section {
+            padding: 8rem 5% 4rem 5%;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: -10px;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 2px;
+        }
+
+        /* Scroll Animation Utility */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        #hero {
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle at center, rgba(189, 0, 255, 0.08) 0%, transparent 60%);
+        }
+
+        .hero-badge {
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--primary);
+            color: var(--primary);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.2);
+        }
+
+        #hero h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+            margin-bottom: 1.5rem;
+            line-height: 1.1;
+        }
+
+        #hero h1 span {
+            background: linear-gradient(135deg, var(--primary) 30%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        #hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1.5rem;
+        }
+
+        .btn {
+            padding: 0.8rem 2rem;
+            font-weight: 600;
+            border-radius: 4px;
+            text-decoration: none;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: var(--bg-dark);
+            box-shadow: 0 4px 20px rgba(0, 240, 255, 0.3);
+        }
+
+        .btn-primary:hover {
+            box-shadow: 0 4px 30px rgba(0, 240, 255, 0.6);
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            border: 1px solid var(--border);
+            color: var(--text-main);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--text-muted);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* The Problem Section */
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 8px;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(0, 240, 255, 0.3);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: var(--secondary);
+        }
+
+        .card.alt::before {
+            background: var(--primary);
+        }
+
+        .card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+
+        .card p {
+            color: var(--text-muted);
+        }
+
+        /* Performance Section */
+        .perf-container {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 3rem;
+        }
+
+        @media (max-width: 968px) {
+            .perf-container { grid-template-columns: 1fr; }
+            #hero h1 { font-size: 3rem; }
+        }
+
+        .metrics-selector {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .metric-tab {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 1.2rem;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: left;
+            color: var(--text-muted);
+            transition: all 0.3s;
+        }
+
+        .metric-tab.active {
+            border-color: var(--primary);
+            color: #fff;
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: inset 0 0 10px rgba(0, 240, 255, 0.1);
+        }
+
+        .chart-display {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .data-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .data-label {
+            font-weight: 500;
+            width: 150px;
+        }
+
+        .bar-container {
+            flex-grow: 1;
+            background: rgba(255, 255, 255, 0.05);
+            height: 24px;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 0 1.5rem;
+            border: 1px solid var(--border);
+        }
+
+        .bar-fill {
+            height: 100%;
+            width: 0%;
+            transition: width 1.5s cubic-bezier(0.1, 1, 0.1, 1);
+            border-radius: 12px;
+        }
+
+        .bar-fill.control { background: linear-gradient(90deg, #ef4444, #b91c1c); }
+        .bar-fill.stand { background: linear-gradient(90deg, #f59e0b, #d97706); }
+        .bar-fill.fan { background: linear-gradient(90deg, var(--primary), #0284c7); }
+
+        .data-value {
+            font-family: monospace;
+            font-size: 1.1rem;
+            width: 80px;
+            text-align: right;
+        }
+
+        /* Build Guide Section */
+        .guide-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .step-num {
+            position: absolute;
+            top: -20px;
+            right: 20px;
+            font-size: 4rem;
+            font-weight: 900;
+            color: rgba(255, 255, 255, 0.03);
+            line-height: 1;
+            font-family: monospace;
+        }
+
+        .step-card h3 {
+            color: var(--primary);
+            margin-bottom: 1rem;
+            font-size: 1.25rem;
+        }
+
+        /* Downloads Section */
+        .dl-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .dl-card {
+            background: linear-gradient(135deg, var(--bg-card) 0%, rgba(18, 20, 32, 0.5) 100%);
+            border: 1px solid var(--border);
+            padding: 3rem 2rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .dl-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+        }
+
+        .dl-card p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            font-size: 0.95rem;
+        }
+
+        /* About Section */
+        .about-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">lap<span>chill</span></div>
+        <ul class="nav-links">
+            <li><a href="#problem">The Problem</a></li>
+            <li><a href="#performance">Performance</a></li>
+            <li><a href="#guide">Build Guide</a></li>
+            <li><a href="#downloads">Downloads</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <section id="hero">
+        <div class="hero-badge">Open Source Hardware</div>
+        <h1>High Performance.<br><span>Accessible To All.</span></h1>
+        <p>An affordable, 3D-printable passive and active laptop cooling stand engineered to unlock hidden performance from your hardware.</p>
+        <div class="btn-group">
+            <a href="#downloads" class="btn btn-primary">Download CAD</a>
+            <a href="#performance" class="btn btn-secondary">View Test Data</a>
+        </div>
+    </section>
+
+    <section id="problem" class="reveal">
+        <h2 class="section-title">The Problem</h2>
+        <div class="problem-grid">
+            <div class="card">
+                <h3>Thermal Throttling</h3>
+                <p>Modern modern laptops pack high-end computational power into razor-thin chassis. Under load, heat rapidly builds up, forcing your CPU and GPU to downclock aggressively to protect themselves.</p>
+            </div>
+            <div class="card alt">
+                <h3>The Cost Barrier</h3>
+                <p>Premium commercial cooling pads are often expensive, bulky, require proprietary power bricks, or depend on cheap noisy fans that fail quickly. Access to ergonomic cooling shouldn't be expensive.</p>
+            </div>
+            <div class="card">
+                <h3>Restricted Intakes</h3>
+                <p>Placing a laptop flat on a desk severely limits the clearance space needed for base intake vents to breathe efficiently. Simply elevating the chassis solves half the battle.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="performance" class="reveal">
+        <h2 class="section-title">Performance Metrics</h2>
+        <div class="perf-container">
+            <div class="metrics-selector">
+                <button class="metric-tab active" onclick="switchMetric('cpu')">
+                    <h3>CPU Peak Thermal Control</h3>
+                    <p>Core temps under continuous processing stress trials.</p>
+                </button>
+                <button class="metric-tab" onclick="switchMetric('gpu')">
+                    <h3>GPU Hot Spot Temps</h3>
+                    <p>Maximum registered core hardware junction temperature.</p>
+                </button>
+                <button class="metric-tab" onclick="switchMetric('noise')">
+                    <h3>Acoustic Footprint</h3>
+                    <p>Decibel metrics measured across load variants.</p>
+                </button>
+            </div>
+
+            <div class="chart-display">
+                <h3 id="chart-title" style="margin-bottom: 2rem; color: #fff;">CPU Peak Temperatures</h3>
+                
+                <div id="chart-body">
+                    </div>
+                
+                <p style="font-size: 0.85rem; color: var(--text-muted); margin-top: 1.5rem;">
+                    * Data points calculated based on average sustained values across multiple logged runtime trial blocks.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="guide" class="reveal">
+        <h2 class="section-title">Build Guide</h2>
+        <div class="guide-steps">
+            <div class="step-card">
+                <div class="step-num">01</div>
+                <h3>Print the Frame</h3>
+                <p>Download the standardized 3D models. Print using PETG or high-infill PLA for continuous thermal structural stability.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">02</div>
+                <h3>Source Hardware</h3>
+                <p>Acquire standard 5V or 12V PC case fans (120mm or 140mm size parameters support built-in mounting channels).</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">03</div>
+                <h3>Assembly</h3>
+                <p>Drop the modular fans into the vibration-dampening slot constraints and wire up simple USB step-up interfaces.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="downloads" class="reveal">
+        <h2 class="section-title">Downloads</h2>
+        <div class="dl-grid">
+            <div class="dl-card">
+                <div class="dl-icon">📐</div>
+                <h3>CAD Project Files</h3>
+                <p>Includes complete parametric .STEP, .IGES, and print-ready production .STL meshes for easy slicing.</p>
+                <a href="https://lapchill.online/wp-content/uploads/2026/10/G14CoolingStand.zip" class="btn btn-primary" >Download ZIP</a>
+
+            </div>
+            <div class="dl-card">
+                <div class="dl-icon">📊</div>
+                <h3>Raw Telemetry Data</h3>
+                <p>Access full diagnostic execution telemetry sets containing raw timestamped system metrics.</p>
+                <a href="https://lapchill.online/wp-content/uploads/2026/10/G14CoolingStandcsv.zip" class="btn btn-secondary" >Download CSV Pack</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="reveal">
+        <div class="about-content">
+            <h2 class="section-title">About lapchill</h2>
+            <p>Lapchill started as an experiment to solve a universal hardware restriction: keeping high-powered portable production workstations cool without spending a premium.</p>
+            <p>This project is completely open-source, licensed under creative commons right share-alike structures. We encourage modifications, remixing, and distribution to scale performance out globally.</p>
+            <a href="https://github.com" target="_blank" class="btn btn-secondary">⭐ Star on GitHub</a>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 lapchill Open Source Project. Crafted for maximum thermals.</p>
+    </footer>
+
+    <script>
+        // Data derived directly from your uploaded Trial Logs
+        const performanceData = {
+            cpu: {
+                title: "Maximum CPU Temperatures (°C)",
+                maxVal: 100,
+                unit: "°C",
+                datasets: [
+                    { label: "Flat Table (Control)", value: 92.2, type: "control" },
+                    { label: "Lapchill (Passive Stand)", value: 79.2, type: "stand" },
+                    { label: "Lapchill (Active Fans)", value: 75.6, type: "fan" }
+                ]
+            },
+            gpu: {
+                title: "Sustained GPU Junction Hot Spot Temp (°C)",
+                maxVal: 110,
+                unit: "°C",
+                datasets: [
+                    { label: "Flat Table (Control)", value: 100.1, type: "control" },
+                    { label: "Lapchill (Passive Stand)", value: 99.2, type: "stand" },
+                    { label: "Lapchill (Active Fans)", value: 96.8, type: "fan" }
+                ]
+            },
+            noise: {
+                title: "Average System Noise Metrics (Decibels)",
+                maxVal: 60,
+                unit: " dB",
+                datasets: [
+                    { label: "Flat Table (Control)", value: 52.4, type: "control" },
+                    { label: "Lapchill (Passive Stand)", value: 50.7, type: "stand" },
+                    { label: "Lapchill (Active Fans)", value: 48.8, type: "fan" }
+                ]
+            }
+        };
+
+        function switchMetric(metricKey) {
+            // Update Tab Class Actives
+            const tabs = document.querySelectorAll('.metric-tab');
+            tabs.forEach((tab, index) => {
+                tab.classList.remove('active');
+            });
+            
+            const selectedIndex = metricKey === 'cpu' ? 0 : metricKey === 'gpu' ? 1 : 2;
+            tabs[selectedIndex].classList.add('active');
+
+            // Render Dynamic Data Visualization Bars
+            const data = performanceData[metricKey];
+            document.getElementById('chart-title').innerText = data.title;
+            
+            const body = document.getElementById('chart-body');
+            body.innerHTML = ''; // clear
+
+            data.datasets.forEach(set => {
+                const percentage = (set.value / data.maxVal) * 100;
+                
+                const row = document.createElement('div');
+                row.className = 'data-row';
+                row.innerHTML = `
+                    <div class="data-label">${set.label}</div>
+                    <div class="bar-container">
+                        <div class="bar-fill ${set.type}" style="width: 0%"></div>
+                    </div>
+                    <div class="data-value">${set.value}${data.unit}</div>
+                `;
+                body.appendChild(row);
+
+                // Trigger animated expansion cleanly
+                setTimeout(() => {
+                    row.querySelector('.bar-fill').style.width = `${percentage}%`;
+                }, 75);
+            });
+        }
+
+        // Window Scroll Animations (Reveal Elements on Scroll Interaction)
+        function revealElements() {
+            const reveals = document.querySelectorAll(".reveal");
+            reveals.forEach(reveal => {
+                const windowHeight = window.innerHeight;
+                const elementTop = reveal.getBoundingClientRect().top;
+                const elementVisible = 120;
+                
+                if (elementTop < windowHeight - elementVisible) {
+                    reveal.classList.add("active");
+                }
+            });
+        }
+
+        window.addEventListener("scroll", revealElements);
+        
+        // Initializer triggers
+        window.onload = () => {
+            switchMetric('cpu');
+            revealElements();
+        };
+    </script>
+</body>
+</html>
